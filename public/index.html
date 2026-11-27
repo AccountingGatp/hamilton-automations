@@ -1,0 +1,162 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta name="description" content="Launch Hamilton’s accounting automations from one dashboard.">
+<title>Hamilton Automations</title>
+<style>
+  :root {
+    font-family: "Aptos", "Segoe UI", system-ui, sans-serif;
+    color: #191c33;
+    background: #f5f6fa;
+    font-synthesis: none;
+    --muted: #535970;
+    --accent: #4734a5;
+    --border: #e0e3ed;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .container { width: min(1120px, calc(100% - 64px)); margin-inline: auto; }
+  header { background: #fff; border-bottom: 1px solid var(--border); }
+  .topbar { display: flex; align-items: center; gap: 12px; min-height: 72px; }
+  .monogram {
+    display: grid; place-items: center; width: 36px; height: 36px;
+    border-radius: 9px; color: white; background: #28234e;
+    font-weight: 700; font-size: 1.13rem;
+  }
+  .brand { font-size: 1.03rem; font-weight: 680; }
+  main { padding-block: 40px 55px; }
+  .hero {
+    position: relative; isolation: isolate; overflow: hidden;
+    min-height: 232px; display: flex; align-items: center;
+    padding: 40px 47px; border-radius: 20px; background: #242043; color: white;
+  }
+  h1, h2, h3, p { margin: 0; }
+  h1 { font-size: clamp(2.35rem, 5.5vw, 4.15rem); line-height: 1.02; letter-spacing: -.055em; font-weight: 660; }
+  .hero p { margin-top: 18px; font-size: 1.06rem; line-height: 1.55; color: #ded9f3; max-width: 31ch; }
+  .motif {
+    position: absolute; z-index: -1; inset: 0 0 0 auto; width: 49%; overflow: hidden;
+    background-image: radial-gradient(ellipse at right, #564181, transparent 75%),
+      radial-gradient(circle, #a991da 1px, transparent 1.4px);
+    background-size: 100% 100%, 24px 24px;
+    mask-image: linear-gradient(90deg, transparent, #000 48%);
+  }
+  .motif i {
+    position: absolute; height: 300px; width: 390px;
+    border: 1px solid #ab92e6; border-radius: 38px; transform: rotate(-24deg);
+    background: #a88ceb15;
+  }
+  .motif i:nth-child(1) { right: -130px; top: 5px; }
+  .motif i:nth-child(2) { right: -87px; top: 45px; }
+  .motif i:nth-child(3) { right: -44px; top: 85px; }
+  .section-header { display: flex; gap: 10px 20px; align-items: baseline; flex-wrap: wrap; justify-content: space-between; margin: 34px 0 17px; }
+  h2 { font-size: 1.5rem; letter-spacing: -.026em; }
+  .section-header p { color: var(--muted); font-size: .875rem; }
+  .cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .card {
+    display: flex; height: 100%; flex-direction: column; align-items: flex-start; padding: 23px 24px;
+    border: 1px solid var(--border); border-radius: 15px; box-shadow: 0 1px 2px #191c3307;
+    color: inherit; text-decoration: none; background: #fff;
+    transition: border-color .16s ease, box-shadow .16s ease;
+  }
+  .card:hover { border-color: #8e7ed0; box-shadow: 0 5px 20px #2f215315; }
+  .card:focus-visible { outline: 3px solid #6651bc; outline-offset: 3px; }
+  h3 { font-size: 1.19rem; line-height: 1.25; margin-top: 15px; letter-spacing: -.018em; }
+  .card p { margin-block: 8px 20px; color: var(--muted); font-size: 1rem; line-height: 1.5; }
+  .launch { margin-top: auto; font-size: .875rem; font-weight: 675; color: var(--accent); }
+  .card:hover .launch { text-decoration: underline; text-underline-offset: 3px; }
+  .icon {
+    --icon: #5a449b; --tile: #eee9fb; position: relative;
+    display: grid; place-items: center; width: 43px; height: 43px;
+    border-radius: 12px; color: var(--icon); background: var(--tile);
+  }
+  .green { --icon: #18715e; --tile: #e4f5f0; }
+  .blue { --icon: #2c58a3; --tile: #e7efff; }
+  .orange { --icon: #945024; --tile: #fbeee3; }
+  .pink { --icon: #924266; --tile: #f8e9f1; }
+  .icon::before, .icon::after { content: ""; position: absolute; }
+  .duplicate::before, .duplicate::after { width: 12px; height: 15px; border: 2px solid; border-radius: 3px; }
+  .duplicate::before { translate: 2px -2px; }
+  .duplicate::after { translate: -2px 2px; background: var(--tile); }
+  .calendar::before { width: 18px; height: 17px; border: 2px solid; border-radius: 4px; }
+  .calendar::after { width: 17px; height: 2px; top: 16px; background: currentColor; }
+  .ledger::before { width: 16px; height: 18px; border: 2px solid; border-radius: 3px; }
+  .ledger::after { width: 8px; height: 2px; top: 17px; background: currentColor; box-shadow: 0 5px currentColor, 0 10px currentColor; }
+  .pay::before { width: 20px; height: 14px; border: 2px solid; border-radius: 3px; }
+  .pay::after { width: 5px; height: 5px; border: 1.5px solid; border-radius: 50%; }
+  .bank::before { width: 19px; height: 11px; top: 19px; border-block: 2px solid; background: repeating-linear-gradient(90deg, transparent 0 3px, currentColor 3px 5px, transparent 5px 7px); }
+  .bank::after { width: 22px; height: 8px; top: 11px; background: currentColor; clip-path: polygon(50% 0, 100% 78%, 100% 100%, 50% 25%, 0 100%, 0 78%); }
+  footer { border-top: 1px solid var(--border); padding-block: 20px 26px; color: var(--muted); font-size: .875rem; }
+  @media (max-width: 880px) { .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 560px) {
+    .container { width: calc(100% - 36px); }
+    .topbar { min-height: 60px; }
+    main { padding-block: 24px 36px; }
+    .hero { min-height: 203px; padding: 28px 24px; border-radius: 16px; }
+    .motif { opacity: .55; }
+    .cards { grid-template-columns: 1fr; gap: 12px; }
+    .section-header { display: grid; gap: 4px; margin-top: 26px; }
+    .card { padding: 20px; }
+  }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="container topbar">
+    <span class="monogram" aria-hidden="true">H</span>
+    <span class="brand">Hamilton</span>
+  </div>
+</header>
+<main class="container">
+  <div class="hero">
+    <div class="motif" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div>
+      <h1>Automation dashboard</h1>
+      <p>Access Hamilton’s accounting tools from one place.</p>
+    </div>
+  </div>
+  <section aria-labelledby="tools-heading">
+    <div class="section-header">
+      <h2 id="tools-heading">Accounting tools</h2>
+      <p>Each tool opens in a new tab.</p>
+    </div>
+    <ul class="cards">
+      <li><a class="card" href="https://hamilton-duplicate-invoice.vercel.app/" target="_blank" rel="noopener noreferrer" aria-labelledby="duplicate-label">
+        <span class="icon duplicate" aria-hidden="true"></span>
+        <h3 id="duplicate-label">Duplicate Invoice Checker</h3>
+        <p>Compare paid and unpaid invoice lists to flag potential duplicates.</p>
+        <span class="launch" aria-hidden="true">Open tool</span>
+      </a></li>
+      <li><a class="card" href="https://hamilton-monthly-recurring-entries.vercel.app/" target="_blank" rel="noopener noreferrer" aria-labelledby="recurring-label">
+        <span class="icon calendar green" aria-hidden="true"></span>
+        <h3 id="recurring-label">Monthly Recurring Entries</h3>
+        <p>Prepare recurring accounting entries for the period you select.</p>
+        <span class="launch" aria-hidden="true">Open tool</span>
+      </a></li>
+      <li><a class="card" href="https://hamilton-gl-review.vercel.app/" target="_blank" rel="noopener noreferrer" aria-labelledby="ledger-label">
+        <span class="icon ledger blue" aria-hidden="true"></span>
+        <h3 id="ledger-label">GL Review</h3>
+        <p>Review general ledger activity and check account classifications.</p>
+        <span class="launch" aria-hidden="true">Open tool</span>
+      </a></li>
+      <li><a class="card" href="https://hamilton-payroll.vercel.app/" target="_blank" rel="noopener noreferrer" aria-labelledby="payroll-label">
+        <span class="icon pay orange" aria-hidden="true"></span>
+        <h3 id="payroll-label">Payroll</h3>
+        <p>Prepare payroll journal entries and invoices from payroll input files.</p>
+        <span class="launch" aria-hidden="true">Open tool</span>
+      </a></li>
+      <li><a class="card" href="https://hamilton-bank-matching.vercel.app/" target="_blank" rel="noopener noreferrer" aria-labelledby="bank-label">
+        <span class="icon bank pink" aria-hidden="true"></span>
+        <h3 id="bank-label">Bank Matching</h3>
+        <p>Match bank statement activity against accounting transactions.</p>
+        <span class="launch" aria-hidden="true">Open tool</span>
+      </a></li>
+    </ul>
+  </section>
+</main>
+<footer><div class="container">GATP Solutions</div></footer>
+</body>
+</html>
